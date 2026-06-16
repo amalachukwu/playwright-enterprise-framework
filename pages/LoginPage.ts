@@ -5,6 +5,7 @@ export class LoginPage {
   readonly username: Locator;
   readonly password: Locator;
   readonly loginButton: Locator;
+  readonly errorMessage: Locator;
 
   constructor(page: Page) {
     this.page = page;
@@ -12,6 +13,7 @@ export class LoginPage {
     this.username = page.locator('#user-name');
     this.password = page.locator('#password');
     this.loginButton = page.locator('#login-button');
+    this.errorMessage = page.locator('[data-test="error"]');
   }
 
   async goto() {
