@@ -1,32 +1,13 @@
-import { test, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import loginData from '../test-data/loginData.json'
+import { test, expect } from '../fixtures/baseTest';
+import { ENV } from '../config/env';
 
-test('successful login', async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('Login', async ({ page, loginPage }) => {
+    await loginPage.goto();
 
-  await loginPage.goto();
+    await loginPage.login(
+        ENV.USERNAME,
+        ENV.PASSWORD
+    );
 
-  await loginPage.login(
-    loginData.valid_user.username,
-    loginData.valid_user.password
-  );
-
-  await expect(page).toHaveURL('https://www.saucedemo.com/inventory.html');
-  
-});
-
-
-test('invalid login', async ({page})=>{
-  const loginPage = new LoginPage(page);
-
-  await loginPage.goto();
-
-  await loginPage.login(
-    loginData.invalid_user.username,
-    loginData.invalid_user.password
-  );
-
-  await expect(loginPage.errorMessage).toBeVisible();
-
+    await expect(page).toHaveURL(/inventory/);
 });

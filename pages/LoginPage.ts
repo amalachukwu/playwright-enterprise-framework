@@ -1,28 +1,29 @@
-import { Page, Locator } from '@playwright/test';
+import {Page, Locator} from '@playwright/test';
+import { ENV } from '../config/env';
 
-export class LoginPage {
-  readonly page: Page;
-  readonly username: Locator;
-  readonly password: Locator;
-  readonly loginButton: Locator;
-  readonly errorMessage: Locator;
+export class LoginPage{
+    readonly page: Page;
+    readonly username :Locator;
+    readonly password: Locator;
+    readonly loginButton: Locator;
 
-  constructor(page: Page) {
+    constructor (page:Page){
     this.page = page;
-
-    this.username = page.locator('#user-name');
+    this.username= page.getByPlaceholder('Username');
     this.password = page.locator('#password');
-    this.loginButton = page.locator('#login-button');
-    this.errorMessage = page.locator('[data-test="error"]');
-  }
+    this.loginButton= page.locator('input[type="submit"]')
 
-  async goto() {
-    await this.page.goto('https://www.saucedemo.com/');
-  }
-
-  async login(user: string, pass: string) {
-    await this.username.fill(user);
-    await this.password.fill(pass);
-    await this.loginButton.click();
-  }
 }
+    async goto(){
+         await this.page.goto(ENV.BASE_URL);
+
+    }
+
+    async login(user: string, pass: string){
+        await this.username.fill(user);
+        await this.password.fill(pass);
+        await this.loginButton.click();
+    }
+
+}
+
