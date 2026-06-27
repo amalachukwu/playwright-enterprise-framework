@@ -26,7 +26,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
 
-    headless: false,
+    headless: true,
     launchOptions: {
       slowMo: 1000
     },
@@ -42,9 +42,19 @@ export default defineConfig({
   /* Configure projects for major browsers */
   projects: [
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'] },
+    name: 'setup',
+    testMatch: /.*\.setup\.ts/
+  },
+
+  {
+    name: 'chromium',
+    use: {
+      ...devices['Desktop Chrome'],
+      storageState: 'playwright/.auth/user.json'
     },
+    dependencies: ['setup']
+  },
+
 
     // {
     //   name: 'firefox',

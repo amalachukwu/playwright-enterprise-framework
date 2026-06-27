@@ -14,6 +14,10 @@ export class InventoryPage {
         this.cartIcon = page.locator('.shopping_cart_link');
     }
 
+    async goto() {
+    await this.page.goto('https://www.saucedemo.com/inventory.html');
+}
+
     async addItemToCart() {
         await this.addToCartButton.click();
     }
