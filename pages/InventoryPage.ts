@@ -5,6 +5,7 @@ export class InventoryPage {
     // readonly inventoryContainer: Locator;
     readonly addToCartButton: Locator;
     readonly cartIcon: Locator;
+    
 
     constructor(page: Page) {
         this.page = page;
@@ -12,6 +13,7 @@ export class InventoryPage {
         // this.inventoryContainer = page.locator('.inventory_list');
         this.addToCartButton = page.locator('#add-to-cart-sauce-labs-backpack');
         this.cartIcon = page.locator('.shopping_cart_link');
+        
     }
 
     async goto() {
