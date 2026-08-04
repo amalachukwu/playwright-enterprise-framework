@@ -1,7 +1,7 @@
 import { test as base, expect } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
-import { InventoryPage } from '../pages/InventoryPage';
-import { CartPage } from '../pages/CartPage';
+import { LoginPage } from '../pages/saucedemo/LoginPage';
+import { InventoryPage } from '../pages/saucedemo/InventoryPage';
+import { CartPage } from '../pages/saucedemo/CartPage';
 
 type MyFixtures = {
     loginPage: LoginPage;

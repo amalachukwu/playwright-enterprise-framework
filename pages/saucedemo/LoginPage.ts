@@ -1,5 +1,5 @@
 import {Page, Locator} from '@playwright/test';
-import { ENV } from '../config/env';
+import { ENV } from '../../config/env';
 
 export class LoginPage{
     readonly page: Page;

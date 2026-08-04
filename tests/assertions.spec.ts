@@ -1,5 +1,5 @@
 import { test, expect } from '../fixtures/baseTest';
-import { InventoryPage } from '../pages/InventoryPage';
+import { InventoryPage } from '../pages/saucedemo/InventoryPage';
 
 
 test.beforeEach(async ({inventoryPage}) => {

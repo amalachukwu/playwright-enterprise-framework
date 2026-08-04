@@ -1,5 +1,5 @@
 import { test as setup } from '@playwright/test';
-import { LoginPage } from '../pages/LoginPage';
+import { LoginPage } from '../pages/saucedemo/LoginPage';
 import { ENV } from '../config/env';
 
 setup('authenticate', async ({ page }) => {
