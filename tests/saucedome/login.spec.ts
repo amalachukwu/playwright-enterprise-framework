@@ -1,5 +1,5 @@
-import { test, expect } from '../fixtures/baseTest';
-import { ENV } from '../config/env';
+import { test, expect } from '../../fixtures/baseTest';
+import { ENV } from '../../config/env';
 
 test('Login', async ({ page, loginPage }) => {
     await loginPage.goto();

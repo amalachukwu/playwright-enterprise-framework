@@ -39,4 +39,5 @@ test('Alice login does not authenticate Bob in a separate context', async ({
     await aliceContext.close();
     await bobContext.close();
   }
+ 
 });
