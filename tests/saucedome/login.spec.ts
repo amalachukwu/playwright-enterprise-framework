@@ -12,4 +12,5 @@ test('Login',{
     );
 
     await expect(page).toHaveURL(/inventory/);
+    expect(true).toBe(false);
 });
